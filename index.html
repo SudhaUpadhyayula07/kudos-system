@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kudos — Datacom Internal</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ─── LOGIN ─────────────────────────────────────────────────────────── -->
+<div id="page-login" class="page">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-star">✦</span>
+      <span class="logo-text">Kudos</span>
+    </div>
+    <p class="login-sub">Recognise the people who make work great.</p>
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="your.name" autocomplete="username" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      <div id="login-error" class="field-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="login-btn">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ─── DASHBOARD ─────────────────────────────────────────────────────── -->
+<div id="page-dashboard" class="page hidden">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="logo-star">✦</span> Kudos
+    </div>
+    <div class="topbar-actions">
+      <span id="topbar-user" class="topbar-username"></span>
+      <a href="/admin/moderation" id="admin-link" class="btn btn-ghost hidden">Moderation</a>
+      <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-layout">
+    <!-- Give kudos panel -->
+    <aside class="give-panel">
+      <h2 class="panel-title">Give kudos</h2>
+      <form id="kudos-form" novalidate>
+        <label for="recipient">Colleague</label>
+        <div class="select-wrap">
+          <input id="recipient-search" type="text" placeholder="Search colleague…" autocomplete="off" />
+          <ul id="recipient-dropdown" class="dropdown hidden"></ul>
+          <input type="hidden" id="recipient-id" />
+        </div>
+        <div id="recipient-error" class="field-error hidden">Please select a colleague.</div>
+
+        <label for="kudos-message">Message</label>
+        <textarea id="kudos-message" rows="5" maxlength="500"
+                  placeholder="Write something genuine…"></textarea>
+        <div class="char-row">
+          <span id="char-count">0</span><span class="char-max"> / 500</span>
+        </div>
+        <div id="message-error" class="field-error hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+          Send kudos ✦
+        </button>
+      </form>
+    </aside>
+
+    <!-- Feed panel -->
+    <section class="feed-panel">
+      <h2 class="panel-title">Recent kudos</h2>
+      <div id="kudos-feed"></div>
+      <button id="load-more-btn" class="btn btn-ghost btn-full hidden">Load more</button>
+      <p id="feed-empty" class="feed-empty hidden">No kudos yet. Be the first!</p>
+    </section>
+  </main>
+</div>
+
+<!-- ─── ADMIN PANEL ────────────────────────────────────────────────────── -->
+<div id="page-admin" class="page hidden">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="logo-star">✦</span> Kudos — Moderation
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-ghost">← Dashboard</a>
+      <button id="admin-logout-btn" class="btn btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <h2 class="panel-title">All kudos</h2>
+    <div class="table-wrap">
+      <table id="admin-table">
+        <thead>
+          <tr>
+            <th>From</th><th>To</th><th>Message</th><th>Sent</th>
+            <th>Status</th><th>Moderated by</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+      <p id="admin-empty" class="feed-empty hidden">No kudos in the system yet.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ─── CONFIRM MODAL ─────────────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal-card">
+    <p id="modal-msg">Are you sure?</p>
+    <div class="modal-actions">
+      <button id="modal-cancel" class="btn btn-ghost">Cancel</button>
+      <button id="modal-confirm" class="btn btn-danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─────────────────────────────────────────────────────────── -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
